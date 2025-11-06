@@ -1,0 +1,28 @@
+5.1. Implementasi Fungsi Iteratif Faktorial
+
+Pada pendekatan iteratif, perhitungan faktorial dilakukan menggunakan perulangan for atau while, bukan dengan pemanggilan fungsi secara berulang seperti pada rekursi. Prosesnya dimulai dari angka 1 hingga n, kemudian setiap nilai dikalikan secara bertahap untuk memperoleh hasil akhir faktorial. Contoh implementasi sederhana menggunakan C++ adalah sebagai berikut:
+
+long long faktorialIteratif(int n) {
+    long long hasil = 1;
+    for (int i = 1; i <= n; i++) {
+        hasil *= i;
+    }
+    return hasil;
+}
+
+
+Pendekatan ini bersifat langsung dan efisien karena tidak memerlukan pemanggilan fungsi berulang, melainkan cukup dengan satu loop.
+
+5.2. Perbandingan Hasil dengan Faktorial Rekursif
+
+Jika dilakukan pengujian dengan input yang sama, hasil antara fungsi rekursif dan iteratif akan sama untuk nilai n kecil hingga sedang (misalnya 0 ≤ n ≤ 20). Kedua metode akan menghasilkan nilai faktorial yang identik, seperti 5! = 120. Namun, perbedaannya terletak pada cara kerja di dalam memori. Fungsi rekursif akan terus memanggil dirinya sendiri hingga mencapai kondisi dasar (n <= 1), sedangkan fungsi iteratif hanya menggunakan satu blok perulangan tanpa memanggil fungsi lain.
+
+Dalam kasus input besar (misalnya n > 1000), fungsi rekursif berisiko menimbulkan stack overflow karena terlalu banyak pemanggilan fungsi bertumpuk di memori, sementara fungsi iteratif tetap stabil dan efisien karena hanya menggunakan satu variabel akumulator di dalam loop.
+
+5.3. Analisis: Kelebihan dan Kekurangan Iteratif vs Rekursif
+
+Pendekatan iteratif memiliki keunggulan utama dari segi efisiensi memori dan kecepatan eksekusi. Karena tidak melibatkan pemanggilan fungsi berulang, iterasi hanya membutuhkan satu frame stack dan bekerja lebih cepat untuk input besar. Selain itu, kemungkinan terjadinya error seperti infinite recursion atau stack overflow dapat dihindari.
+
+Sebaliknya, pendekatan rekursif lebih elegan secara logika dan lebih mudah dipahami dalam konteks matematis karena mengikuti definisi faktorial secara langsung (n! = n × (n−1)!). Namun, kelemahannya adalah penggunaan memori yang lebih besar dan batasan pada kedalaman rekursi, sehingga tidak efisien untuk nilai n besar.
+
+Kesimpulannya, untuk perhitungan faktorial dengan nilai n kecil, metode rekursif masih bisa digunakan untuk tujuan pembelajaran dan demonstrasi konsep. Akan tetapi, untuk penggunaan nyata atau perhitungan dengan nilai n besar, pendekatan iteratif jauh lebih disarankan karena lebih cepat, hemat memori, dan aman dari risiko infinite recursion.
